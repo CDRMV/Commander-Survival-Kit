@@ -216,15 +216,28 @@ local MyUnitIdTable = {
  -- Structures	  
 
 }
-local IconPath = "/Mods/Commander Survival Kit Units"
+
 	-- Adds icons to the engeneer/factory buildmenu
 	local oldUIFile = UIFile
 	function UIFile(filespec)
+		local IconPath = nil
+	        if __active_mods then
+                for id, mod in __active_mods do
+                                -- Unit Icons
+                if DiskGetFileInfo(mod.location .. filespec) then
+                    IconPath = mod.location
+                    break
+                end
+            end
+        end
 		local skins = import('/lua/skins/skins.lua').skins
 		local visitingSkin = currentSkin()
 		local IconName = string.gsub(filespec,'_icon.dds','')
 		IconName = string.gsub(IconName,'/icons/units/','')
 		if MyUnitIdTable[IconName] then
+			local curfile =  IconPath .. filespec
+			return curfile
+		else
 			local curfile =  IconPath .. filespec
 			return curfile
 		end
